@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GAIA · club de IA, prepa central</title>
+  <meta name="description" content="GAIA, el club de IA de la prepa central: talleres, proyectos, charlas y competencias. Ven un martes y ya.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="#inicio">
+        <img class="brand-logo" src="assets/gaia-logo.png" alt="Logo de GAIA" width="28" height="28">
+        GAIA
+      </a>
+      <nav class="site-nav" aria-label="Secciones del sitio">
+        <a href="#actividades">Actividades</a>
+        <a href="#proyectos">Proyectos</a>
+        <a href="#reuniones">Reuniones</a>
+      </nav>
+      <a class="btn btn--dark btn--sm header-unirme" href="#unirme">unirme()</a>
+    </div>
+  </header>
+
+  <main id="contenido">
+
+    <section class="hero" id="inicio">
+      <div class="wrap">
+        <div class="console" data-console aria-label="Avisos del club">
+          <div class="console-top">
+            <div class="console-dots" aria-hidden="true">
+              <span class="dot dot--red"></span>
+              <span class="dot dot--yellow"></span>
+              <span class="dot dot--green"></span>
+            </div>
+            <p class="console-path">gaia@club:~ avisos --latest</p>
+          </div>
+          <div class="console-body" id="consoleBody">
+            <div class="console-text" id="consoleText" aria-live="polite" aria-atomic="true"></div>
+            <figure class="console-media" id="consoleMedia" hidden>
+              <img id="avisoImg" src="" alt="">
+            </figure>
+          </div>
+          <div class="console-foot">
+            <div class="console-nav">
+              <button class="console-btn" id="prevBtn" type="button">&lsaquo; anterior</button>
+              <p class="console-index" id="consoleIndex">01 / 04</p>
+              <button class="console-btn" id="nextBtn" type="button">siguiente &rsaquo;</button>
+            </div>
+            <div class="console-bars" id="consoleBars" role="group" aria-label="Saltar a un aviso"></div>
+          </div>
+        </div>
+
+        <div class="hero-under">
+          <p class="hero-name">GAIA · club de IA, prepa central</p>
+          <a class="btn btn--sm" href="#unirme">Quiero unirme</a>
+        </div>
+        <p class="hero-note">se actualiza solo cada 6s · pasa el cursor para pausar</p>
+      </div>
+    </section>
+
+    <section class="section" id="actividades">
+      <div class="wrap">
+        <h2 class="section-title">Actividades</h2>
+        <div class="act-grid">
+          <article class="act-card">
+            <p class="act-tag">&gt; talleres</p>
+            <h3>Talleres semanales</h3>
+            <p>Un tema nuevo cada semana: de Python hasta redes neuronales, siempre con la mano en la tecla.</p>
+          </article>
+          <article class="act-card">
+            <p class="act-tag">&gt; proyectos</p>
+            <h3>Proyectos en equipo</h3>
+            <p>Equipos pequeños atacan problemas reales del campus con visión, chatbots y datos.</p>
+          </article>
+          <article class="act-card">
+            <p class="act-tag">&gt; charlas</p>
+            <h3>Charlas con invitados</h3>
+            <p>Profesionales y exalumnos cuentan cómo se usa la IA en su día a día en la industria.</p>
+          </article>
+          <article class="act-card">
+            <p class="act-tag">&gt; competencias</p>
+            <h3>Competencias</h3>
+            <p>Entrenamos para hackatones regionales: retos, deadline y trabajo bajo presión.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="proyectos">
+      <div class="wrap">
+        <h2 class="section-title">Proyectos</h2>
+        <ul class="proj-list">
+          <li class="proj-row">
+            <span class="proj-tag tag--vision">visión</span>
+            <div class="proj-main">
+              <h3>Clasificador de reciclaje</h3>
+              <p>Una cámara identifica si un residuo es reciclable y lo clasifica en tiempo real.</p>
+            </div>
+            <span class="proj-status">en pruebas</span>
+          </li>
+          <li class="proj-row">
+            <span class="proj-tag tag--chatbot">chatbot</span>
+            <div class="proj-main">
+              <h3>Asistente de tareas</h3>
+              <p>Responde dudas de horarios, tareas y fechas del club desde el chat.</p>
+            </div>
+            <span class="proj-status">en desarrollo</span>
+          </li>
+          <li class="proj-row">
+            <span class="proj-tag tag--datos">datos</span>
+            <div class="proj-main">
+              <h3>Predicción del clima escolar</h3>
+              <p>Predice si conviene actividad al aire libre usando datos históricos del plantel.</p>
+            </div>
+            <span class="proj-status">completado</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="reuniones">
+      <div class="wrap">
+        <h2 class="section-title">Reuniones</h2>
+        <div class="reun-grid">
+          <ul class="reun-list">
+            <li class="reun-row">
+              <p class="lbl">Reunión general</p>
+              <p class="val">martes · 3:15&ndash;4:15pm</p>
+            </li>
+            <li class="reun-row">
+              <p class="lbl">Trabajo en proyectos</p>
+              <p class="val">jueves · 3:15&ndash;4:30pm</p>
+            </li>
+            <li class="reun-row">
+              <p class="lbl">Lugar</p>
+              <p class="val">Laboratorio 4009</p>
+            </li>
+            <li class="reun-row">
+              <p class="lbl">Requisitos</p>
+              <p class="val">ninguno</p>
+            </li>
+          </ul>
+          <aside class="check-card">
+            <h3>Antes de tu primera reunión</h3>
+            <ul class="check-list">
+              <li>Laptop cargada</li>
+              <li>Cuenta de correo institucional</li>
+              <li>Ganas de romper cosas y arreglarlas</li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="cta" id="unirme">
+    <div class="wrap">
+      <h2 class="cta-title">¿Te late? Ven un martes y ya.</h2>
+      <p class="cta-text">No hay inscripción formal ni filtros: preséntate en la reunión general, saluda y quédate. El club lo arma la gente que llega.</p>
+      <a class="btn btn--dark" href="mailto:gaia@prepacentral.edu.mx">Escribir al club</a>
+    </div>
+  </footer>
+
+  <div class="footer-bottom">
+    <div class="wrap">
+      <a class="email-link" href="mailto:gaia@prepacentral.edu.mx">gaia@prepacentral.edu.mx</a>
+      <nav class="footer-nav" aria-label="Vuelve a las secciones">
+        <a href="#actividades">Actividades</a>
+        <a href="#proyectos">Proyectos</a>
+        <a href="#reuniones">Reuniones</a>
+        <a href="#inicio">Inicio</a>
+      </nav>
+    </div>
+  </div>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>
