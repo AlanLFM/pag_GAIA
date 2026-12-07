@@ -1,0 +1,508 @@
+/* =========================================================
+   Sección "Cursos" del club GAIA
+   Módulo independiente: todas las clases llevan el prefijo gc-
+   y reutilizan las variables de css/styles.css (--paper, --ink,
+   --blue, --yellow, --green, --red, --line, --font-sans, --font-mono).
+   ========================================================= */
+
+.gc-root {
+  --gc-muted: rgba(28, 27, 24, 0.66);
+  --gc-code-bg: var(--ink, #1C1B18);
+  --gc-code-fg: var(--paper, #F6F4EC);
+}
+
+.gc-intro {
+  max-width: 68ch;
+  color: var(--gc-muted);
+  margin-bottom: 28px;
+}
+
+.gc-tag {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--gc-muted);
+}
+
+/* ---------- Catálogo de cursos ---------- */
+
+.gc-catalog {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+}
+
+.gc-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 24px 20px;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+  text-decoration: none;
+  transition: background-color 0.15s ease;
+}
+
+a.gc-card:hover {
+  background: var(--paper-2, #EFEBDC);
+}
+
+.gc-card h3 {
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.gc-card p {
+  font-size: 0.92rem;
+  color: var(--gc-muted);
+  line-height: 1.5;
+}
+
+.gc-card .gc-go {
+  margin-top: auto;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--blue);
+}
+
+.gc-card--soon {
+  opacity: 0.55;
+}
+
+/* ---------- Encabezado de un curso ---------- */
+
+.gc-crumbs {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  margin-bottom: 18px;
+}
+
+.gc-crumbs a {
+  text-decoration: none;
+}
+
+.gc-crumbs a:hover {
+  text-decoration: underline;
+}
+
+.gc-course-head h3 {
+  font-size: clamp(1.4rem, 3vw, 1.8rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin-bottom: 8px;
+}
+
+.gc-setup {
+  margin: 22px 0 30px;
+  border: 1px solid var(--line);
+  background: var(--paper-2, #EFEBDC);
+  padding: 16px 18px;
+}
+
+.gc-setup ol {
+  margin: 8px 0 0 1.2em;
+}
+
+.gc-setup li {
+  margin: 4px 0;
+}
+
+/* ---------- Distribución: índice de unidades + contenido ---------- */
+
+.gc-layout {
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr);
+  gap: 36px;
+  align-items: start;
+}
+
+.gc-units {
+  position: sticky;
+  top: calc(var(--header-h, 64px) + 16px);
+  border-top: 1px solid var(--line);
+  max-height: calc(100vh - var(--header-h, 64px) - 32px);
+  overflow-y: auto;
+}
+
+.gc-units a {
+  display: grid;
+  grid-template-columns: 38px 1fr;
+  gap: 6px;
+  padding: 9px 4px;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 0.88rem;
+  line-height: 1.35;
+}
+
+.gc-units a span:first-child {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--gc-muted);
+  padding-top: 2px;
+}
+
+.gc-units a:hover {
+  color: var(--blue);
+}
+
+.gc-units a[aria-current="page"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.gc-units a[aria-current="page"] span:first-child {
+  color: var(--yellow);
+}
+
+.gc-unit-select {
+  display: none;
+}
+
+/* ---------- Contenido de la unidad ---------- */
+
+.gc-unit h3 {
+  font-size: clamp(1.35rem, 3vw, 1.7rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  margin-bottom: 18px;
+}
+
+.gc-block-title {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--gc-muted);
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 6px;
+  margin: 34px 0 16px;
+}
+
+.gc-md {
+  max-width: 76ch;
+}
+
+.gc-md > * + * {
+  margin-top: 0.8em;
+}
+
+.gc-md h4,
+.gc-md h5,
+.gc-md h6 {
+  font-size: 1.02rem;
+  font-weight: 600;
+  margin-top: 1.3em;
+}
+
+.gc-md ul,
+.gc-md ol {
+  padding-left: 1.4em;
+}
+
+.gc-md li + li {
+  margin-top: 0.3em;
+}
+
+.gc-md code {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  background: rgba(28, 27, 24, 0.07);
+  padding: 0.08em 0.32em;
+  border-radius: 3px;
+}
+
+.gc-md table {
+  border-collapse: collapse;
+  font-size: 0.88rem;
+  display: block;
+  overflow-x: auto;
+}
+
+.gc-md th,
+.gc-md td {
+  border: 1px solid var(--line);
+  padding: 6px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.gc-md th {
+  background: var(--paper-2, #EFEBDC);
+  font-weight: 600;
+}
+
+/* Bloques de código con el estilo de la consola del sitio */
+
+.gc-code {
+  position: relative;
+  max-width: 100%;
+}
+
+.gc-code pre {
+  background: var(--gc-code-bg);
+  color: var(--gc-code-fg);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  line-height: 1.55;
+  padding: 16px 18px;
+  padding-right: 92px;
+  overflow-x: auto;
+  white-space: pre;
+  tab-size: 4;
+}
+
+.gc-code pre code {
+  background: none;
+  padding: 0;
+  font-size: inherit;
+  color: inherit;
+}
+
+.gc-code--out pre {
+  background: #2B2A26;
+  color: #D9D5C7;
+  padding-right: 18px;
+}
+
+.gc-copy {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--paper);
+  background: transparent;
+  border: 1px solid rgba(246, 244, 236, 0.35);
+  padding: 4px 9px;
+  cursor: pointer;
+}
+
+.gc-copy:hover {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.gc-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--gc-muted);
+  margin: 14px 0 6px;
+}
+
+/* ---------- Tarjeta de ejercicio ---------- */
+
+.gc-ex {
+  border: 1px solid var(--line);
+  padding: 20px 20px 16px;
+  margin-bottom: 22px;
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.gc-ex-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 12px;
+  margin-bottom: 6px;
+}
+
+.gc-ex-head h4 {
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  flex: 1 1 260px;
+}
+
+.gc-ex-id {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--gc-muted);
+}
+
+.gc-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.gc-badge {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  border: 1px solid var(--line);
+  padding: 2px 7px;
+  white-space: nowrap;
+}
+
+.gc-badge--fácil { border-color: var(--green); color: var(--green); }
+.gc-badge--medio { border-color: #A07A10; color: #7A5C08; }
+.gc-badge--retador { border-color: var(--red); color: var(--red); }
+
+.gc-objective {
+  font-size: 0.85rem;
+  color: var(--gc-muted);
+  margin-bottom: 12px;
+}
+
+.gc-options {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+}
+
+.gc-options li {
+  border: 1px solid var(--line);
+  padding: 8px 12px;
+  margin-top: -1px;
+  font-size: 0.92rem;
+}
+
+.gc-options li b {
+  font-family: var(--font-mono);
+  margin-right: 8px;
+}
+
+.gc-check {
+  font-size: 0.85rem;
+  color: var(--gc-muted);
+  border-left: 3px solid var(--blue);
+  padding: 4px 10px;
+  margin-top: 12px;
+}
+
+/* Pistas y solución desplegables */
+
+.gc-reveal {
+  border-top: 1px solid var(--line);
+  margin-top: 14px;
+}
+
+.gc-reveal summary {
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  padding: 10px 0;
+  list-style: none;
+  user-select: none;
+}
+
+.gc-reveal summary::-webkit-details-marker {
+  display: none;
+}
+
+.gc-reveal summary::before {
+  content: "▸ ";
+  color: var(--blue);
+}
+
+.gc-reveal[open] summary::before {
+  content: "▾ ";
+}
+
+.gc-reveal summary:hover {
+  color: var(--blue);
+}
+
+.gc-reveal > div {
+  padding: 4px 0 12px;
+}
+
+.gc-reveal--sol summary {
+  font-weight: 600;
+}
+
+.gc-answer {
+  background: rgba(242, 194, 69, 0.22);
+  border-left: 3px solid var(--yellow);
+  padding: 8px 12px;
+  margin-bottom: 10px;
+  font-size: 0.92rem;
+}
+
+.gc-done {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--gc-muted);
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+/* Navegación entre unidades */
+
+.gc-pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 36px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+.gc-loading,
+.gc-error {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--gc-muted);
+  padding: 24px 0;
+}
+
+.gc-error {
+  color: var(--red);
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 900px) {
+  .gc-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .gc-units {
+    display: none;
+  }
+
+  .gc-unit-select {
+    display: block;
+    width: 100%;
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+    padding: 10px 12px;
+    border: 1px solid var(--ink);
+    background: var(--paper);
+    color: var(--ink);
+    margin-bottom: 18px;
+  }
+}
+
+@media (max-width: 560px) {
+  .gc-ex {
+    padding: 16px 14px 12px;
+  }
+
+  .gc-code pre {
+    font-size: 0.74rem;
+    padding: 14px 12px;
+    padding-top: 40px;
+  }
+
+  .gc-code--out pre {
+    padding-top: 14px;
+  }
+}
+
+@media print {
+  .gc-copy,
+  .gc-units,
+  .gc-pager,
+  .gc-done {
+    display: none;
+  }
+}

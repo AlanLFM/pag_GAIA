@@ -3,32 +3,27 @@
 
   var ANUNCIOS = [
     {
+      images: [
+        {
+          src: "assets/posada.jpeg",
+          alt: "Posada de GAIA. Lunes 14 de diciembre a la 1:30 p. m. en las áreas comunes de ESCOM. Habrá piñatas, aguinaldos y ponche."
+        }
+      ]
+    },
+    {
+      tag: "EVENTO",
+      cat: "evento",
+      text: "¡Acompaña a GAIA en el COMIA 2027!",
+      images: [
+        { src: "assets/COMIA2027_SVG.svg", alt: "Logotipo de COMIA 2027" },
+        { src: "assets/COMIA2026_Logo_Completo.svg", alt: "Logotipo de COMIA 2026" }
+      ]
+    },
+    {
       tag: "URGENTE",
       cat: "urgente",
       date: "lun 31 ago",
       text: "Junta general reprogramada para el jueves a las 14:00 en el 4009"
-    },
-    {
-      tag: "EVENTO",
-      cat: "evento",
-      date: "mar 01 sep",
-      text: "Visita de una ingeniera de IA de Rappi el próximo martes — trae preguntas",
-      img: "assets/gaia-logo.png",
-      imgAlt: "Logo circular de GAIA: un árbol con ramas tipo circuito"
-    },
-    {
-      tag: "PROYECTO",
-      cat: "proyecto",
-      date: "mar 01 sep",
-      text: "Se abrieron 2 lugares en el equipo del clasificador de reciclaje",
-      img: "assets/placeholder-reciclaje.svg",
-      imgAlt: "Ilustración de una cámara con flechas de reciclaje"
-    },
-    {
-      tag: "EVENTO",
-      cat: "evento",
-      date: "jue 03 sep",
-      text: "Inscripciones abiertas para el hackatón regional de IA — cierre el 20 de sep"
     }
   ];
 
@@ -38,7 +33,6 @@
   var bodyEl = document.getElementById("consoleBody");
   var textEl = document.getElementById("consoleText");
   var mediaEl = document.getElementById("consoleMedia");
-  var imgEl = document.getElementById("avisoImg");
   var indexEl = document.getElementById("consoleIndex");
   var barsEl = document.getElementById("consoleBars");
   var prevBtn = document.getElementById("prevBtn");
@@ -67,25 +61,25 @@
   function render() {
     var a = ANUNCIOS[state.idx];
     var cat = a.cat ? " tag--" + esc(a.cat) : "";
+    var images = a.images || [];
 
-    textEl.innerHTML =
+    textEl.hidden = !a.text;
+    bodyEl.classList.toggle("image-only", images.length > 0 && !a.text);
+    textEl.innerHTML = a.text ?
       '<p class="aviso-meta">' +
       '<span class="aviso-tag' + cat + '">' + esc(a.tag) + "</span>" +
-      '<span class="aviso-date">' + esc(a.date) + "</span>" +
+      (a.date ? '<span class="aviso-date">' + esc(a.date) + "</span>" : "") +
       "</p>" +
-      '<p class="aviso-message">' + esc(a.text) + "</p>";
+      '<p class="aviso-message">' + esc(a.text) + "</p>" : "";
 
-    if (a.img) {
-      imgEl.src = a.img;
-      imgEl.alt = a.imgAlt || "";
-      mediaEl.hidden = false;
-      bodyEl.classList.remove("no-media");
-    } else {
-      mediaEl.hidden = true;
-      bodyEl.classList.add("no-media");
-      imgEl.removeAttribute("src");
-      imgEl.removeAttribute("alt");
-    }
+    mediaEl.replaceChildren(...images.map(function (image) {
+      var img = document.createElement("img");
+      img.src = image.src;
+      img.alt = image.alt;
+      return img;
+    }));
+    mediaEl.hidden = images.length === 0;
+    bodyEl.classList.toggle("no-media", mediaEl.hidden);
 
     indexEl.textContent = pad(state.idx + 1) + " / " + pad(ANUNCIOS.length);
 
@@ -139,7 +133,7 @@
     barsEl.appendChild(frag);
   }
 
-  if (!consoleEl || !bodyEl || !textEl || !mediaEl || !imgEl || !indexEl || !barsEl || !prevBtn || !nextBtn) {
+  if (!consoleEl || !bodyEl || !textEl || !mediaEl || !indexEl || !barsEl || !prevBtn || !nextBtn) {
     return;
   }
 

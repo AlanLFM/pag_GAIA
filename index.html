@@ -3,12 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GAIA · club de IA, prepa central</title>
-  <meta name="description" content="GAIA, el club de IA de la prepa central: talleres, proyectos, charlas y competencias. Ven un martes y ya.">
+  <title>GAIA · club de IA, ESCOM</title>
+  <meta name="description" content="GAIA, el club de IA de ESCOM: talleres, proyectos, charlas y competencias. Ven un martes y ya.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="cursos/cursos.css">
 </head>
 <body>
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -20,9 +21,11 @@
         GAIA
       </a>
       <nav class="site-nav" aria-label="Secciones del sitio">
+        <a href="#cursos">Cursos</a>
         <a href="#actividades">Actividades</a>
         <a href="#proyectos">Proyectos</a>
         <a href="#reuniones">Reuniones</a>
+        <a href="historia.html">Nuestra Historia</a>
       </nav>
       <a class="btn btn--dark btn--sm header-unirme" href="#unirme">unirme()</a>
     </div>
@@ -43,14 +46,12 @@
           </div>
           <div class="console-body" id="consoleBody">
             <div class="console-text" id="consoleText" aria-live="polite" aria-atomic="true"></div>
-            <figure class="console-media" id="consoleMedia" hidden>
-              <img id="avisoImg" src="" alt="">
-            </figure>
+            <figure class="console-media" id="consoleMedia" hidden></figure>
           </div>
           <div class="console-foot">
             <div class="console-nav">
               <button class="console-btn" id="prevBtn" type="button">&lsaquo; anterior</button>
-              <p class="console-index" id="consoleIndex">01 / 04</p>
+              <p class="console-index" id="consoleIndex">01 / 03</p>
               <button class="console-btn" id="nextBtn" type="button">siguiente &rsaquo;</button>
             </div>
             <div class="console-bars" id="consoleBars" role="group" aria-label="Saltar a un aviso"></div>
@@ -58,12 +59,14 @@
         </div>
 
         <div class="hero-under">
-          <p class="hero-name">GAIA · club de IA, prepa central</p>
+          <p class="hero-name">GAIA · club de IA, ESCOM</p>
           <a class="btn btn--sm" href="#unirme">Quiero unirme</a>
         </div>
         <p class="hero-note">se actualiza solo cada 6s · pasa el cursor para pausar</p>
       </div>
     </section>
+
+    <section class="section" id="cursos"></section>
 
     <section class="section" id="actividades">
       <div class="wrap">
@@ -98,28 +101,36 @@
         <h2 class="section-title">Proyectos</h2>
         <ul class="proj-list">
           <li class="proj-row">
-            <span class="proj-tag tag--vision">visión</span>
+            <span class="proj-tag tag--vision">COMIA 2026</span>
             <div class="proj-main">
-              <h3>Clasificador de reciclaje</h3>
-              <p>Una cámara identifica si un residuo es reciclable y lo clasifica en tiempo real.</p>
+              <h3>AI Powered Data Hub Prototype for Querying Women’s Violence Indicators in Mexico</h3>
+              <p>Prototipo de centro de datos con IA que centraliza, limpia y estandariza indicadores de violencia contra las mujeres en México (INEGI, SESNSP, SEMUJERES) y permite consultarlos en lenguaje natural mediante una interfaz conversacional.</p>
             </div>
-            <span class="proj-status">en pruebas</span>
+            <a class="proj-status" href="https://doi.org/10.1007/978-3-032-37444-8_9" target="_blank" rel="noopener noreferrer">ver publicación ↗</a>
           </li>
           <li class="proj-row">
-            <span class="proj-tag tag--chatbot">chatbot</span>
+            <span class="proj-tag tag--vision">COMIA 2026</span>
             <div class="proj-main">
-              <h3>Asistente de tareas</h3>
-              <p>Responde dudas de horarios, tareas y fechas del club desde el chat.</p>
+              <h3>Accelerating Sea-Thru: A GPU-Based Parallel Implementation for High-Resolution Underwater Image Restoration</h3>
+              <p>Implementación paralela en GPU del algoritmo Sea-Thru para restaurar imágenes submarinas de alta resolución, con una aceleración de hasta 140× frente a la versión en CPU sin perder calidad de restauración.</p>
             </div>
-            <span class="proj-status">en desarrollo</span>
+            <a class="proj-status" href="https://doi.org/10.1007/978-3-032-42763-2_4" target="_blank" rel="noopener noreferrer">ver publicación ↗</a>
           </li>
           <li class="proj-row">
-            <span class="proj-tag tag--datos">datos</span>
+            <span class="proj-tag tag--chatbot">WITCOM 2026</span>
             <div class="proj-main">
-              <h3>Predicción del clima escolar</h3>
-              <p>Predice si conviene actividad al aire libre usando datos históricos del plantel.</p>
+              <h3>Transformation of Depressive Texts into Images for Emotional Classification using Computer Vision</h3>
+              <p>Transforma textos en imágenes abstractas para evaluar si la información que detecta la depresión se conserva al cambiar de modalidad; un clasificador visual (ResNet-18) alcanzó un F1-Macro de 0.7142.</p>
             </div>
-            <span class="proj-status">completado</span>
+            <a class="proj-status" href="https://link.springer.com/chapter/10.1007/978-3-032-42763-2_2" target="_blank" rel="noopener noreferrer">ver publicación ↗</a>
+          </li>
+          <li class="proj-row proj-row--next">
+            <span class="proj-tag tag--proximo">próximamente</span>
+            <div class="proj-main">
+              <h3>Nuevos proyectos por llegar</h3>
+              <p>Estamos trabajando en nuevas ideas para los próximos eventos. ¿Tienes una propuesta o quieres sumarte? Rellena el formulario y cuéntanos.</p>
+            </div>
+            <span class="proj-status">en camino</span>
           </li>
         </ul>
       </div>
@@ -164,23 +175,31 @@
   <footer class="cta" id="unirme">
     <div class="wrap">
       <h2 class="cta-title">¿Te late? Ven un martes y ya.</h2>
-      <p class="cta-text">Preséntate en la reunión general, saluda y quédate. El club lo arma la gente que llega.</p>
-      <a class="btn btn--dark" href="mailto:gaia@prepacentral.edu.mx">Escribir al club</a>
+      <p class="cta-text">Rellena el formulario para unirte. Una vez llenado, contáctanos por nuestras redes.</p>
+      <a class="btn btn--dark" href="https://docs.google.com/forms/d/e/1FAIpQLSfjyeAT2inMTxI-j2bHTlrMQSTrt8-Answ_ULlNB5_GaizFtg/viewform?usp=dialog" target="_blank" rel="noopener noreferrer">Rellena el formulario</a>
+      <p class="cta-social-label">Contáctanos y síguenos en nuestras redes</p>
+      <div class="cta-social">
+        <a class="btn btn--sm" href="https://www.instagram.com/gaia_escom/" target="_blank" rel="noopener noreferrer">Instagram · @gaia_escom</a>
+        <a class="btn btn--sm" href="https://www.facebook.com/profile.php?id=61588370124651" target="_blank" rel="noopener noreferrer">Facebook</a>
+      </div>
     </div>
   </footer>
 
   <div class="footer-bottom">
     <div class="wrap">
-      <a class="email-link" href="mailto:gaia@prepacentral.edu.mx">club.gaia0@gmail.com</a>
+      <a class="email-link" href="mailto:club.gaia0@gmail.com">club.gaia0@gmail.com</a>
       <nav class="footer-nav" aria-label="Vuelve a las secciones">
+        <a href="#cursos">Cursos</a>
         <a href="#actividades">Actividades</a>
         <a href="#proyectos">Proyectos</a>
         <a href="#reuniones">Reuniones</a>
+        <a href="historia.html">Nuestra Historia</a>
         <a href="#inicio">Inicio</a>
       </nav>
     </div>
   </div>
 
   <script src="js/main.js" defer></script>
+  <script src="cursos/cursos.js" defer></script>
 </body>
 </html>
